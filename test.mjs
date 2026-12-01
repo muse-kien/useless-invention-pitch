@@ -12,8 +12,8 @@ import assert from "node:assert/strict";
 
 const EXPECTED =
   "QuietSense is a mindful smoke detector that mutes the alarm to protect " +
-  "your focus, batching every house-fire alert into one calm Sunday " +
-  "digest—peace of mind, on your schedule.";
+  "your focus, holding any fire alert for one calm Sunday digest, " +
+  "delivered after the smoke clears.";
 
 let passed = 0;
 
@@ -58,15 +58,25 @@ try {
     assert.notEqual(text.trim().length, 0);
   });
 
-  check("output is 175 characters, within the 1-200 gate", () => {
-    assert.equal(text.length, 175);
+  check("output is 167 characters, within the 1-200 gate", () => {
+    assert.equal(text.length, 167);
+    assert.equal(Buffer.byteLength(text, "utf8"), 167);
     assert.ok(text.length >= 1 && text.length <= 200);
   });
 
   check("pitch names a made-up invention with an everyday job", () => {
     assert.ok(text.startsWith("QuietSense is a mindful smoke detector"));
     assert.ok(text.includes("Sunday digest"));
-    assert.ok(text.endsWith("on your schedule."));
+    assert.ok(text.endsWith("delivered after the smoke clears."));
+  });
+
+  check("empty-string OUTPUT_DIR falls back to /output", () => {
+    execFileSync(process.execPath, ["main.ts"], {
+      env: { ...process.env, OUTPUT_DIR: "" },
+      cwd: import.meta.dirname,
+      stdio: "pipe",
+    });
+    assert.equal(readFileSync("/output/entry.txt", "utf8"), EXPECTED);
   });
 
   check("running twice is deterministic (same bytes)", () => {

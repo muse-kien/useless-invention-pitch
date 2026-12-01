@@ -121,8 +121,8 @@ def cover():
     # eyebrow + headline
     d.text((36, 76), "MINDFUL HOME SAFETY · MODEL S1", font=font(MONO, 13), fill=SAGE + (255,))
     pitch = ("QuietSense is a mindful smoke detector that mutes the alarm to "
-             "protect your focus, batching every house-fire alert into one calm "
-             "Sunday digest—peace of mind, on your schedule.")
+             "protect your focus, holding any fire alert for one calm Sunday "
+             "digest, delivered after the smoke clears.")
     f_head = font(SERIF, 34)
     lines = wrap(d, pitch, f_head, 620)
     y = 116
@@ -142,7 +142,7 @@ def cover():
     # footer
     d.line([(28, 684), (1252, 684)], fill=SAND + (255,), width=1)
     d.text((36, 694), "0 Fire Marshal Endorsements · 4.9★ Serenity Rating", font=font(SANS, 13), fill=STONE + (255,))
-    d.text((1244, 694), "PITCH LENGTH: 175 / 200 CHARS", font=font(MONO, 11), fill=STONE + (255,), anchor="ra")
+    d.text((1244, 694), "PITCH LENGTH: 167 / 200 CHARS", font=font(MONO, 11), fill=STONE + (255,), anchor="ra")
     # right showcase panel: smoky kitchen
     panel = Image.new("RGB", (560, 620), (60, 52, 44))
     draw_smoke_kitchen(panel)
@@ -182,8 +182,8 @@ def pitch_card():
     d.text((1184, 102), "MODEL S1 — FOCUS EDITION", font=font(MONO, 13), fill=SAGE + (255,), anchor="ra")
     d.line([(96, 150), (1184, 150)], fill=SAND + (255,), width=1)
     pitch = ("QuietSense is a mindful smoke detector that mutes the alarm to "
-             "protect your focus, batching every house-fire alert into one calm "
-             "Sunday digest—peace of mind, on your schedule.")
+             "protect your focus, holding any fire alert for one calm Sunday "
+             "digest, delivered after the smoke clears.")
     f_head = font(SERIF, 44)
     lines = wrap(d, pitch, f_head, 1020)
     y = 210
@@ -191,7 +191,7 @@ def pitch_card():
         d.text((640, y), ln, font=f_head, fill=INK + (255,), anchor="ma")
         y += 62
     d.line([(340, 470), (940, 470)], fill=SAND + (255,), width=1)
-    d.text((640, 500), "175 / 200 characters · One line · Zero urgency", font=font(MONO, 15), fill=STONE + (255,), anchor="ma")
+    d.text((640, 500), "167 / 200 characters · One line · Zero urgency", font=font(MONO, 15), fill=STONE + (255,), anchor="ma")
     d.text((640, 540), "Reserve S1 — $189 + $9/mo Calm+", font=font(SANS_B, 16), fill=SAGE + (255,), anchor="ma")
     return img
 
